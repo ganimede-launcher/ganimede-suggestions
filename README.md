@@ -59,13 +59,11 @@ Requirements: Android 8.0 or later and Ganimede 0.0.20 or later.
 
 The recommended way to install and receive updates is [Obtainium](https://github.com/ImranR98/Obtainium):
 [add Ganimede Suggestions to Obtainium][obtainium-add] with one tap, or add this repository's URL by hand. The APK is
-also on [Releases](../../releases). On F-Droid it is listed with the *NonFreeNet* anti-feature, since it uses non-free
-network services.
+also on [Releases](../../releases).
 
 [obtainium-add]: https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22org.ganimede.suggestions%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fganimede-launcher%2Fganimede-suggestions%22%2C%22author%22%3A%22Revdep%22%2C%22name%22%3A%22Ganimede%20Suggestions%22%7D
 
-GitHub and F-Droid ship the same APK, signed with the same key as Ganimede, so you can install from either and mix
-sources between the two apps. Then, in Ganimede: *Settings › Search › Web suggestions*.
+The APK is signed with the same key as Ganimede. Then, in Ganimede: *Settings › Search › Web suggestions*.
 
 ## How it works
 

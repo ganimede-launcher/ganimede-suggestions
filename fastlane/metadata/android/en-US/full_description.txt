@@ -10,4 +10,4 @@ It works only with Ganimede: no other app can use it. It asks for the INTERNET p
 
 To turn it on, in Ganimede: Settings › Search › Web suggestions.
 
-Ganimede Launcher: https://f-droid.org/packages/org.ganimede.launcher/
+Ganimede Launcher: https://github.com/ganimede-launcher/ganimede-launcher

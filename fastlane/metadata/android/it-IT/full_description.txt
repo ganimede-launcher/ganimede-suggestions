@@ -10,4 +10,4 @@ Funziona solo con Ganimede: nessun'altra app può usarlo. Chiede solo il permess
 
 Per attivarlo, in Ganimede: Impostazioni › Ricerca › Suggerimenti web.
 
-Ganimede Launcher: https://f-droid.org/packages/org.ganimede.launcher/
+Ganimede Launcher: https://github.com/ganimede-launcher/ganimede-launcher
