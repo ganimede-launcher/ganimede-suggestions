@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photo_title">Pesquisa por foto</string>
+    <string name="photo_gallery">Galeria</string>
+    <string name="photo_file">Ficheiro</string>
+    <string name="photo_search">Pesquisar com %s</string>
+    <string name="photo_failed">A pesquisa falhou</string>
+    <string name="lens_unavailable">O Google Lens não está disponível neste telemóvel</string>
+</resources>

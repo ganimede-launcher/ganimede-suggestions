@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The views of the photo search screen the instrumented tests find (PhotoScreenFlow, PhotoActivityTest, caller). -->
+<resources>
+    <item name="photo_title" type="id" />
+    <item name="photo_gallery" type="id" />
+    <item name="photo_file" type="id" />
+    <item name="photo_crop" type="id" />
+    <item name="photo_search" type="id" />
+    <item name="photo_progress" type="id" />
+    <item name="lens_web" type="id" />
+    <item name="lens_back" type="id" />
+</resources>

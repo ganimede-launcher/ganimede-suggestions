@@ -1,0 +1,31 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Sends what you type to the search engine you choose, and the photo you
+      pick to the photo engine you choose (Bing, Google Lens or TinEye).
+Categories:
+  - Internet
+License: GPL-3.0-or-later
+SourceCode: https://github.com/ganimede-launcher/ganimede-suggestions
+IssueTracker: https://github.com/ganimede-launcher/ganimede-suggestions/issues
+Changelog: https://github.com/ganimede-launcher/ganimede-suggestions/releases
+
+AutoName: Ganimede Suggestions
+
+RepoType: git
+Repo: https://github.com/ganimede-launcher/ganimede-suggestions.git
+Binaries: 
+  https://github.com/ganimede-launcher/ganimede-suggestions/releases/download/v%v/Ganimede-Suggestions-%v.apk
+
+Builds:
+  - versionName: 0.0.1
+    versionCode: 1
+    commit: v0.0.1
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 0e36577ffcbce6448beb9079ba7721f34cdd57dee692f9db576ee46b0c894c5c
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.0.1
+CurrentVersionCode: 1

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Ganimede declares to call the plugin (CONTRACT.md §1). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="org.ganimede.suggestions.permission.USE" />
+    <queries>
+        <package android:name="org.ganimede.suggestions" />
+    </queries>
+    <application android:label="Suggestions caller" />
+</manifest>

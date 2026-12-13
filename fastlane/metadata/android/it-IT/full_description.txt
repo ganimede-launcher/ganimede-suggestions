@@ -1,0 +1,13 @@
+Suggerimenti di ricerca web e ricerca da foto per Ganimede.
+
+Ganimede è del tutto offline e non ha nemmeno il permesso di Internet. Questo plugin è l'unica parte che va online, e solo se lo installi e lo attivi.
+
+- Suggerimenti web mentre scrivi, con il motore che preferisci: DuckDuckGo, Brave Search, Startpage, Kagi, Ecosia, Qwant, Bing o Google.
+- Ricerca da foto: scegli una foto, ritagliala e cercala con Bing, Google Lens o TinEye.
+- Privacy: nessuna statistica, nessun registro di ciò che cerchi; i cookie e la cache di Google Lens si cancellano quando lo chiudi; le foto partono senza EXIF. Al motore arriva il testo che scrivi o la foto che scegli.
+
+Funziona solo con Ganimede: nessun'altra app può usarlo. Chiede solo il permesso INTERNET.
+
+Per attivarlo, in Ganimede: Impostazioni › Ricerca › Suggerimenti web.
+
+Ganimede Launcher: https://f-droid.org/packages/org.ganimede.launcher/

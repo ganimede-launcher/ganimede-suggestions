@@ -1,0 +1,31 @@
+// Test-only app (never shipped), only with -Pcaller: calls the real plugin as Ganimede does, with its permission and <queries>,
+// signed with the same debug key; installed before the plugin.
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'org.ganimede.suggestions.caller'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.ganimede.suggestions.caller'
+        minSdk 26
+        targetSdk 35
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        testInstrumentationRunnerArguments clearPackageData: 'true'
+    }
+    testOptions {
+        animationsDisabled true
+        execution 'ANDROIDX_TEST_ORCHESTRATOR'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies {
+    androidTestUtil 'androidx.test:orchestrator:1.5.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0' // the plugin's screen, another app's window
+}

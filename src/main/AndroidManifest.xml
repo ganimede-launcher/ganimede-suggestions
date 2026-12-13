@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CONTRACT.md: the only part of Ganimede that goes online, and only for apps signed like it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Granted by Android only to apps signed with this plugin's key (Ganimede). -->
+    <permission
+        android:name="org.ganimede.suggestions.permission.USE"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="org.ganimede.launcher" />
+    </queries>
+
+    <!-- No launcher activity: the plugin never shows among the apps. -->
+    <application
+        android:label="Ganimede Suggestions"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false">
+
+        <!-- Lens's WebView sends Google no usage metrics, nor the pages' addresses for Safe Browsing. -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+
+        <activity
+            android:name=".LensActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:excludeFromRecents="true"
+            android:theme="@style/Settings" />
+
+        <activity
+            android:name=".PhotoActivity"
+            android:exported="true"
+            android:permission="org.ganimede.suggestions.permission.USE"
+            android:excludeFromRecents="true"
+            android:theme="@style/Settings" />
+
+        <provider
+            android:name=".SuggestProvider"
+            android:authorities="org.ganimede.suggestions"
+            android:exported="true"
+            android:permission="org.ganimede.suggestions.permission.USE">
+            <!-- The plugin's icon on its tile, for the caller's settings: light on a dark theme, dark on a light one. -->
+            <meta-data android:name="org.ganimede.suggestions.icon.light" android:resource="@drawable/ic_light" />
+            <meta-data android:name="org.ganimede.suggestions.icon.dark" android:resource="@drawable/ic_dark" />
+        </provider>
+    </application>
+</manifest>

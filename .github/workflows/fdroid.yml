@@ -1,0 +1,32 @@
+name: F-Droid
+# F-Droid's own checks on this commit in its official container (CLAUDE.md rule 29, issue 273; Ganimede's fdroid.yml): the
+# recipe .fdroid.yml through fdroid lint, rewritemeta, scanner and build (store pages and the release APK are checked in
+# ci.yml's build job). A red here blocks the merge like a broken test.
+# ci.yml runs it on every push; alone: gh workflow run fdroid.yml --ref <branch>
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions: { contents: read }
+jobs:
+  fdroid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container: registry.gitlab.com/fdroid/fdroidserver:buildserver
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with: { fetch-depth: 0, persist-credentials: false } # fdroid build clones this checkout; no token left in it
+      # Gradle and the dependencies fdroid build downloads, kept between runs: Maven Central answered 429 (run 48908110596).
+      # The container's home is /github/home, where gradlew-fdroid and Gradle keep them
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          key: fdroid-gradle-${{ hashFiles('build.gradle', 'settings.gradle', 'gradle/wrapper/gradle-wrapper.properties', '.fdroid.yml') }}
+          restore-keys: fdroid-gradle-
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+      - name: fdroidserver master, as F-Droid's own CI takes it
+        run: git clone --depth 1 https://gitlab.com/fdroid/fdroidserver.git /opt/fdroidserver
+      - name: fdroid lint, rewritemeta, scanner, build
+        run: |
+          [ -f /etc/profile.d/bsenv.sh ] && . /etc/profile.d/bsenv.sh
+          FDROID=/opt/fdroidserver/fdroid tools/fdroid/fdroid-check.sh

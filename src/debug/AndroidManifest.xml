@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the host of PhotoScreenFlow. An app module's tests can only start activities of the app's own manifest
+     (an activity of src/androidTest would belong to the test APK, outside the process under test). Not exported. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:networkSecurityConfig="@xml/test_network_security">
+        <provider android:name=".PhotoFaultProvider"
+            android:authorities="org.ganimede.suggestions.photo-faults"
+            android:exported="false" android:process=":photo_faults" />
+        <activity android:name=".PhotoHost" android:exported="false"
+            android:permission="org.ganimede.suggestions.permission.USE"
+            android:excludeFromRecents="true" android:theme="@style/Settings" />
+        <activity android:name=".LensHost" android:exported="false" android:theme="@style/Settings"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode" />
+    </application>
+</manifest>

@@ -1,0 +1,85 @@
+plugins { id 'com.android.application' version '8.9.1' }
+
+android {
+    namespace 'org.ganimede.suggestions'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.ganimede.suggestions'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.0.1'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        testInstrumentationRunnerArguments clearPackageData: 'true'
+        testProguardFiles 'proguard-test-rules.pro'
+    }
+    testOptions {
+        animationsDisabled true
+        execution 'ANDROIDX_TEST_ORCHESTRATOR'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Release builds are signed with your own key when keystore.properties exists
+    // (storeFile, storePassword, keyAlias, keyPassword); without it, with this computer's debug key.
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) {
+        def ks = new Properties()
+        ksFile.withInputStream { ks.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.release } }
+    } else {
+        buildTypes { release { signingConfig signingConfigs.debug } }
+        gradle.taskGraph.whenReady { graph ->
+            if (graph.allTasks.any { it.name.contains('Release') })
+                logger.quiet('WARNING: keystore.properties not found, so the release APK is signed with this computer\'s ' +
+                        'DEBUG key. Never publish it.')
+        }
+    }
+    // R8 on every build, as in Ganimede.
+    buildTypes.configureEach {
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+    buildTypes { debug { proguardFile 'proguard-debug-rules.pro' } } // what the instrumented tests take from the app
+    // No META-INF/version-control-info.textproto: F-Droid's build from the tag must match the signed APK byte for byte.
+    buildTypes { release { vcsInfo.include false } }
+    dependenciesInfo { includeInApk false; includeInBundle false }
+    lint { checkReleaseBuilds false }
+}
+
+// HttpURLConnection and org.json come with Android; EXIF uses AndroidX on every supported API, and so does Lens's
+// document-start script (androidx.webkit, Google Maven: free, as F-Droid accepts).
+dependencies {
+    implementation 'androidx.exifinterface:exifinterface:1.3.7'
+    implementation 'androidx.webkit:webkit:1.18.0'
+    constraints { // the versions AndroidX Test needs of what it shares with the debug app (proguard-debug-rules.pro)
+        debugImplementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.20'
+        debugImplementation 'androidx.lifecycle:lifecycle-common:2.3.1'
+    }
+    testImplementation 'junit:junit:4.13.2' // src/test: the pure logic, on the computer
+    testImplementation 'org.json:json:20250517'
+    androidTestUtil 'androidx.test:orchestrator:1.5.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:core:1.6.1' // ActivityScenario: PhotoActivityTest, PhotoScreenFlow
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1' // PhotoScreenFlow
+    androidTestImplementation 'androidx.exifinterface:exifinterface:1.3.7' // test JPEG metadata, including API 26
+    androidTestImplementation 'androidx.test.services:storage:1.5.0' // PhotoScreenFlow's screenshots survive clearPackageData
+}
+
+// tools/instrument.sh runs without Gradle beside the emulator, so publish Orchestrator's two APKs with the test APK.
+def copyAndroidTestUtilApks = tasks.register('copyAndroidTestUtilApks', Copy) {
+    from configurations.androidTestUtil
+    into layout.buildDirectory.dir('outputs/androidTestUtil')
+}
+tasks.matching { it.name == 'assembleDebugAndroidTest' }.configureEach { finalizedBy copyAndroidTestUtilApks }
